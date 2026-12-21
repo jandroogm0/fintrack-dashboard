@@ -42,6 +42,7 @@ table{border-collapse:collapse;width:100%}
 th{font-family:Manrope;font-weight:700;font-size:15.5px;color:var(--purple);text-align:left;padding:0 0 14px}
 td{font-size:16px;color:var(--txt);padding:12px 10px 12px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
 td.l{font-weight:600;color:var(--ink)}
+.tight td{font-size:14px;padding:7px 10px 7px 0;line-height:1.35}
 .roomy td{padding-top:15px;padding-bottom:15px}
 .r{text-align:right}
 .big{font-family:Manrope;font-weight:700;font-size:36px;letter-spacing:-.01em;line-height:1.1}
@@ -62,7 +63,7 @@ ul.ck li:before{content:"✓";position:absolute;left:0;top:0;color:var(--green);
 ul.dot li:before{content:"•";color:var(--purple);font-size:20px;line-height:1;top:1px}
 .dark ul.dot li:before{color:var(--cyan)}
 .step{flex:1;position:relative;padding:20px 18px 18px;display:flex;flex-direction:column}
-.op{margin-top:auto;background:#f3f4f8;border-radius:10px;padding:8px 10px;font-family:Manrope;font-weight:700;font-size:13.5px;color:var(--ink)}
+.op{margin-top:auto;padding:6px 10px !important;background:#f3f4f8;border-radius:10px;padding:8px 10px;font-family:Manrope;font-weight:700;font-size:13.5px;color:var(--ink)}
 .dark .op{background:rgba(255,255,255,.08);color:#fff}
 .n{font-family:Manrope;font-weight:800;font-size:26px;line-height:1}
 .tag{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
@@ -496,47 +497,56 @@ sup{font-size:.6em}
   <img class="logo" src="logo.png">
   <h1>Cómo se liquida, paso a paso</h1>
   <div class="sub">De lo que ingresas al resultado de la declaración: a pagar o a devolver.</div>
-  <div class="abs" style="left:57px;top:170px;width:1167px;height:290px;display:flex;gap:14px">
+  <div class="abs" style="left:57px;top:170px;width:1167px;height:192px;display:flex;gap:14px">
     <div class="card step">
-      <div class="n" style="color:var(--purple)">1</div>
-      <div class="h3" style="font-size:18px;margin-top:12px">Base imponible</div>
-      <div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Clasificas cada renta, general o ahorro, e integras y compensas.</div>
+      <div class="n" style="font-size:22px;color:var(--purple)">1</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Base imponible</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Clasificas cada renta, general o ahorro, e integras y compensas.</div>
       <div class="op">General + ahorro</div>
     </div>
     <div class="card step">
-      <div class="n" style="color:var(--blue)">2</div>
-      <div class="h3" style="font-size:18px;margin-top:12px">Base liquidable</div>
-      <div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Restas reducciones: plan de pensiones (hasta 1.500 €), tributación conjunta, pensión compensatoria.</div>
+      <div class="n" style="font-size:22px;color:var(--blue)">2</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Base liquidable</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Restas reducciones: plan de pensiones (hasta 1.500 €), tributación conjunta, pensión compensatoria.</div>
       <div class="op">BI − reducciones</div>
     </div>
     <div class="card step">
-      <div class="n" style="color:var(--mag)">3</div>
-      <div class="h3" style="font-size:18px;margin-top:12px">Cuota íntegra</div>
-      <div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Aplicas las escalas estatal y autonómica y restas la cuota del mínimo personal y familiar.</div>
+      <div class="n" style="font-size:22px;color:var(--mag)">3</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Cuota íntegra</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Aplicas las escalas estatal y autonómica y restas la cuota del mínimo personal y familiar.</div>
       <div class="op">BL × escalas − mínimo</div>
     </div>
     <div class="card step">
-      <div class="n" style="color:var(--orange)">4</div>
-      <div class="h3" style="font-size:18px;margin-top:12px">Cuota líquida</div>
-      <div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Restas deducciones: donativos, vivienda (régimen transitorio), empresas de nueva creación.</div>
+      <div class="n" style="font-size:22px;color:var(--orange)">4</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Cuota líquida</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Restas deducciones: donativos, vivienda (régimen transitorio), empresas de nueva creación.</div>
       <div class="op">CI − deducciones</div>
     </div>
     <div class="dark step">
-      <div class="n" style="color:var(--cyan)">5</div>
-      <div class="h3" style="font-size:18px;margin-top:12px">Cuota diferencial</div>
-      <div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Restas retenciones y pagos a cuenta. Si sale positiva, pagas; si sale negativa, te devuelven.</div>
+      <div class="n" style="font-size:22px;color:var(--cyan)">5</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Cuota diferencial</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Restas retenciones y pagos a cuenta. Si sale positiva, pagas; si sale negativa, te devuelven.</div>
       <div class="op">CL − retenciones</div>
     </div>
   </div>
-  <div class="abs" style="left:57px;top:480px;width:1167px;height:158px;display:flex;gap:23px">
-    <div class="card pad" style="flex:1">
-      <div class="h3" style="font-size:20px">Mínimo personal: 5.550 €</div>
-      <div class="p" style="margin-top:6px;font-size:15px;line-height:1.5">No se resta de la base: tributa a tipo cero. Sube con la edad, los hijos, los ascendientes y la discapacidad.</div>
-    </div>
-    <div class="card pad" style="flex:1">
-      <div class="h3" style="font-size:20px">Ejemplo de reducción</div>
-      <div class="p" style="margin-top:6px;font-size:15px;line-height:1.5">Aportas 1.500 € a un plan de pensiones con un tipo marginal del 30 %: <b>pagas 450 € menos</b> este año.</div>
-    </div>
+  <div class="card abs" style="left:57px;top:378px;width:780px;height:262px;padding:16px 26px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h3" style="font-size:19px">¿Quién está obligado a declarar?</div><div class="small">Declaras si superas cualquiera de estos límites</div></div>
+    <table style="margin-top:10px" class="tight">
+      <tr><th style="padding-bottom:8px;font-size:14px">Si tus rentas son…</th><th class="r" style="padding-bottom:8px;font-size:14px;white-space:nowrap;width:120px">Límite anual</th></tr>
+      <tr><td><b>Trabajo con un solo pagador</b> (nómina, pensión)</td><td class="r"><b>22.000 €</b></td></tr>
+      <tr><td><b>Trabajo con varios pagadores</b> (del 2.º en adelante, más de 1.500 €) o pagador sin obligación de retener</td><td class="r"><b>15.876 €</b></td></tr>
+      <tr><td><b>Capital y ganancias con retención:</b> intereses, dividendos, venta de fondos</td><td class="r"><b>1.600 €</b></td></tr>
+      <tr><td><b>Rentas imputadas</b>, Letras del Tesoro, subvenciones y ganancias sin retención</td><td class="r"><b>1.000 €</b></td></tr>
+    </table>
+  </div>
+  <div class="dark abs" style="left:860px;top:378px;width:364px;height:262px;padding:18px 24px">
+    <div class="h3" style="font-size:20px">Declaras siempre si…</div>
+    <ul class="ck dot" style="margin-top:12px">
+      <li style="font-size:14.5px;margin-bottom:7px">Eres <b>autónomo</b>: la actividad económica no tiene límite exento.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Tienes <b>pérdidas patrimoniales</b> de 500 € o más.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Quieres <b>reducir por un plan de pensiones</b> o aplicar deducciones.</li>
+    </ul>
+    <div class="p" style="font-size:13.5px;line-height:1.45;margin-top:2px">Si te sale a devolver, preséntala aunque no estés obligado.</div>
   </div>
   <div class="foot"><span>Masterclass de educación financiera · Nivel intermedio · Contenido formativo: no es una recomendación de inversión</span><span class="pn">18</span></div>
 </section>
