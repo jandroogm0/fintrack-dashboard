@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(../fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(../fonts/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:600;src:url(../fonts/node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:700;src:url(../fonts/node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:800;src:url(../fonts/node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2)}
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f5f6fa}
+body{font-family:Inter,sans-serif;color:#1b242f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--ink:#1b242f;--txt:#464e58;--mut:#7a808b;--line:#e6e8ed;--purple:#4b12c8;--blue:#0e5aa7;--mag:#b5135f;--orange:#c75a00;--green:#10715a;--cyan:#1cb0e5;--red:#d93b3b}
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;page-break-after:always;background:#f5f6fa}
+.logo{position:absolute;left:1150px;top:35px;width:75px}
+h1{position:absolute;left:56px;top:38px;font-family:Manrope;font-weight:700;font-size:49px;letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
+.sub{position:absolute;left:57px;top:113px;font-size:19.5px;color:var(--txt);letter-spacing:.005em}
+.foot{position:absolute;left:56px;right:58px;top:688px;font-size:11px;color:var(--mut);display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e8e9ee;border-radius:22px;box-shadow:0 12px 32px rgba(24,28,70,.06)}
+.dark{background:radial-gradient(120% 120% at 0% 0%,#17173d 0%,#0c0f27 45%,#04060d 100%);color:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(10,12,40,.22)}
+.abs{position:absolute}
+.pad{padding:26px 28px}
+.h3{font-family:Manrope;font-weight:700;font-size:23px;letter-spacing:-.01em;color:var(--ink)}
+.dark .h3{color:#fff}
+.p{font-size:16.5px;line-height:1.55;color:var(--txt)}
+.dark .p{color:#d7d9e3}
+.small{font-size:13px;color:var(--mut)}
+.dark .small{color:#a9adc0}
+b{font-weight:600;color:var(--ink)}
+.dark b{color:#fff}
+.win{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.dots{display:flex;gap:9px;margin-top:9px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff4b4b}.dots i:nth-child(2){background:#ff7a00}.dots i:nth-child(3){background:#0b7a55}
+.wt{font-family:Manrope;font-weight:700;font-size:19px;color:var(--ink);line-height:1.25}
+.ws{font-size:13px;color:var(--mut);font-family:Inter}
+table{border-collapse:collapse;width:100%}
+th{font-family:Manrope;font-weight:700;font-size:15.5px;color:var(--purple);text-align:left;padding:0 0 14px}
+td{font-size:16px;color:var(--txt);padding:12px 10px 12px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
+td.l{font-weight:600;color:var(--ink)}
+.tight td{font-size:14px;padding:7px 10px 7px 0;line-height:1.35}
+.roomy td{padding-top:15px;padding-bottom:15px}
+.r{text-align:right}
+.big{font-family:Manrope;font-weight:700;font-size:36px;letter-spacing:-.01em;line-height:1.1}
+.kicker{font-size:13.5px;color:var(--mut);margin-bottom:4px}
+.dark .kicker{color:#a9adc0}
+.ic{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:22px;height:22px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.callout{display:flex;align-items:center;gap:22px;padding:16px 28px}
+.chip{display:inline-flex;flex-direction:column;justify-content:center;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.3;min-width:0}
+.chip strong{font-family:Manrope;font-weight:700;font-size:15px}
+.formula{background:#f3f4f8;border-radius:12px;padding:10px 14px;font-family:Manrope;font-weight:600;font-size:16.5px;color:var(--ink)}
+.dark .formula{background:rgba(255,255,255,.08);color:#fff}
+ul.ck{list-style:none}
+ul.ck li{position:relative;padding-left:30px;font-size:16px;line-height:1.45;color:var(--txt);margin-bottom:9px}
+.dark ul.ck li{color:#e4e6ee}
+ul.ck li:before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:700}
+.dark ul.ck li:before{color:var(--cyan)}
+ul.dot li:before{content:"•";color:var(--purple);font-size:20px;line-height:1;top:1px}
+.dark ul.dot li:before{color:var(--cyan)}
+.step{flex:1;position:relative;padding:20px 18px 18px;display:flex;flex-direction:column}
+.op{margin-top:auto;padding:6px 10px !important;background:#f3f4f8;border-radius:10px;padding:8px 10px;font-family:Manrope;font-weight:700;font-size:13.5px;color:var(--ink)}
+.dark .op{background:rgba(255,255,255,.08);color:#fff}
+.n{font-family:Manrope;font-weight:800;font-size:26px;line-height:1}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+sup{font-size:.6em}
+ul.ck.x li:before{content:"✕";color:#ff8a6b}
+ul.ck.dot li:before{content:"•";color:var(--orange);font-size:20px;line-height:1;top:1px}
+</style>
+</head>
+<body>
+<section class="slide" id="agenda">
+  <img class="logo" src="logo.png">
+  <h1>Lo que veremos hoy en 60 minutos</h1>
+  <div class="sub">Pregunta cuando quieras: no hace falta esperar al final.</div>
+  <div class="abs" style="left:57px;top:196px;width:1166px;height:320px;display:flex;gap:18px">
+    <div class="card" style="flex:1;padding:26px 22px">
+      <div class="ic" style="background:#dfe9f3"><svg viewBox="0 0 24 24" stroke="#0e5aa7"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
+      <div style="margin-top:32px;font-family:Manrope;font-weight:700;font-size:21px;color:var(--blue)">0–10 min</div>
+      <div class="h3" style="margin-top:4px;font-size:21px">Renta fija</div>
+      <div class="p" style="margin-top:8px;line-height:1.5;font-size:15px">Quién cobra antes, duración y cuánto vale un bono.</div>
+    </div>
+    <div class="card" style="flex:1;padding:26px 22px">
+      <div class="ic" style="background:#dff3ee"><svg viewBox="0 0 24 24" stroke="#10715a"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <div style="margin-top:32px;font-family:Manrope;font-weight:700;font-size:21px;color:var(--green)">10–18 min</div>
+      <div class="h3" style="margin-top:4px;font-size:21px">Divisa y hedge funds</div>
+      <div class="p" style="margin-top:8px;line-height:1.5;font-size:15px">El riesgo de cambio y la inversión libre.</div>
+    </div>
+    <div class="card" style="flex:1;padding:26px 22px">
+      <div class="ic" style="background:#e9e2f8"><svg viewBox="0 0 24 24" stroke="#4b12c8"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+      <div style="margin-top:32px;font-family:Manrope;font-weight:700;font-size:21px;color:var(--purple)">18–32 min</div>
+      <div class="h3" style="margin-top:4px;font-size:21px">Derivados</div>
+      <div class="p" style="margin-top:8px;line-height:1.5;font-size:15px">Futuros, opciones, swaps, FRA, cap y floor.</div>
+    </div>
+    <div class="card" style="flex:1;padding:26px 22px">
+      <div class="ic" style="background:#fce6d6"><svg viewBox="0 0 24 24" stroke="#c75a00"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+      <div style="margin-top:32px;font-family:Manrope;font-weight:700;font-size:21px;color:var(--orange)">32–42 min</div>
+      <div class="h3" style="margin-top:4px;font-size:21px">Estructurados</div>
+      <div class="p" style="margin-top:8px;line-height:1.5;font-size:15px">Qué son, cómo se fabrican y qué tipos hay.</div>
+    </div>
+    <div class="card" style="flex:1;padding:26px 22px">
+      <div class="ic" style="background:#f5e2eb"><svg viewBox="0 0 24 24" stroke="#b5135f"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></div>
+      <div style="margin-top:32px;font-family:Manrope;font-weight:700;font-size:21px;color:var(--mag)">42–52 min</div>
+      <div class="h3" style="margin-top:4px;font-size:21px">Fiscalidad</div>
+      <div class="p" style="margin-top:8px;line-height:1.5;font-size:15px">IRPF: las dos bases y cómo se liquida.</div>
+    </div>
+    <div class="dark" style="flex:1;padding:26px 22px">
+      <div class="ic" style="background:#333451"><svg viewBox="0 0 24 24" stroke="#fff"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+      <div style="margin-top:32px;font-family:Manrope;font-weight:700;font-size:21px;color:var(--cyan)">52–60 min</div>
+      <div class="h3" style="margin-top:4px;font-size:21px">Decidir y preguntas</div>
+      <div class="p" style="margin-top:8px;line-height:1.5;font-size:15px">Sesgos, ideas clave y tus dudas.</div>
+    </div>
+  </div>
+  <div class="abs" style="left:64px;top:560px;width:1152px;height:8px;border-radius:4px;background:linear-gradient(90deg,#ff7a00,#c2185b 30%,#4b12c8 60%,#1cb0e5)"></div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">3</span></div>
+</section>
+<section class="slide" id="rfq">
+  <img class="logo" src="logo.png">
+  <h1>Por qué el bonista cobra antes</h1>
+  <div class="sub">En una quiebra se vende lo que tiene la empresa y se paga de abajo arriba hasta que se acaba el dinero.</div>
+  <div class="card abs" style="left:57px;top:170px;width:724px;height:468px;padding:22px 30px">
+    <div class="win" style="margin-bottom:18px"><div class="dots"><i></i><i></i><i></i></div><div><div class="wt">Balance de una empresa que quiebra</div><div class="ws">Ejemplo ilustrativo en millones de euros. La línea marca hasta dónde llega el dinero.</div></div></div>
+    <svg width="664" height="362" viewBox="0 0 664 362">
+  <defs>
+    <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a00"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+    <clipPath id="c1"><rect x="40" y="56" width="160" height="300" rx="12"/></clipPath>
+    <clipPath id="c2"><rect x="232" y="56" width="214" height="300" rx="12"/></clipPath>
+  </defs>
+  <text x="120" y="18" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="15" fill="#1b242f">Activo</text><text x="120" y="37" text-anchor="middle" font-family="Inter" font-weight="400" font-size="12.5" fill="#7a808b">Lo que tiene · 100 M€</text>
+  <text x="339" y="18" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="15" fill="#1b242f">Patrimonio neto y pasivo</text><text x="339" y="37" text-anchor="middle" font-family="Inter" font-weight="400" font-size="12.5" fill="#7a808b">Cómo se financia · 100 M€</text>
+  <text x="489" y="37" text-anchor="middle" font-family="Inter" font-weight="400" font-size="12.5" fill="#7a808b">Recupera</text>
+  <text x="602" y="18" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="15" fill="#1b242f">En la quiebra</text><text x="602" y="37" text-anchor="middle" font-family="Inter" font-weight="400" font-size="12.5" fill="#7a808b">Se vende por 70 M€</text>
+  <g clip-path="url(#c1)">
+    <rect x="40" y="56" width="160" height="180" fill="#dfe9f3"/>
+    <rect x="40" y="236" width="160" height="120" fill="#eef3f9"/>
+    <line x1="40" y1="236" x2="200" y2="236" stroke="#fff" stroke-width="3"/>
+  </g>
+  <text x="120" y="142" text-anchor="middle" font-family="Inter" font-weight="600" font-size="13.5" fill="#0e4f92">Fábricas, máquinas</text><text x="120" y="160" text-anchor="middle" font-family="Inter" font-weight="400" font-size="12.5" fill="#0e4f92">60 M€</text>
+  <text x="120" y="292" text-anchor="middle" font-family="Inter" font-weight="600" font-size="13.5" fill="#0e4f92">Existencias, caja</text><text x="120" y="310" text-anchor="middle" font-family="Inter" font-weight="400" font-size="12.5" fill="#0e4f92">40 M€</text>
+  
+  <text x="216" y="211" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="20" fill="#a9adc0">=</text>
+  <g clip-path="url(#c2)">
+    <rect x="232" y="56" width="214" height="75" fill="#8b8fa3"/><rect x="232" y="131" width="214" height="45" fill="#b5135f"/><rect x="232" y="176" width="214" height="90" fill="#4b12c8"/><rect x="232" y="266" width="214" height="90" fill="#0e5aa7"/>
+    <line x1="232" y1="131" x2="446" y2="131" stroke="#fff" stroke-width="3"/>
+    <line x1="232" y1="176" x2="446" y2="176" stroke="#fff" stroke-width="3"/>
+    <line x1="232" y1="266" x2="446" y2="266" stroke="#fff" stroke-width="3"/>
+  </g>
+  <text x="246" y="89" font-family="Inter" font-weight="600" font-size="13.5" fill="#fff" opacity="1">Accionistas</text><text x="246" y="107" font-family="Inter" font-weight="400" font-size="12.5" fill="#fff" opacity="0.85">25 M€ · cobran lo que sobre</text>
+  <text x="246" y="167" font-family="Inter" font-weight="600" font-size="13" fill="#fff" opacity="1">Deuda subordinada · 15 M€</text>
+  <text x="246" y="217" font-family="Inter" font-weight="600" font-size="13.5" fill="#fff" opacity="1">Bonos ordinarios</text><text x="246" y="235" font-family="Inter" font-weight="400" font-size="12.5" fill="#fff" opacity="0.85">30 M€</text>
+  <text x="246" y="307" font-family="Inter" font-weight="600" font-size="13.5" fill="#fff" opacity="1">Deuda con garantía</text><text x="246" y="325" font-family="Inter" font-weight="400" font-size="12.5" fill="#fff" opacity="0.85">30 M€ · préstamo hipotecario</text>
+  <rect x="460" y="80.5" width="58" height="26" rx="13" fill="#d93b3b"/><text x="489" y="98.5" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="13.5" fill="#fff">0 %</text><rect x="460" y="148" width="58" height="26" rx="13" fill="#c75a00"/><text x="489" y="166" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="13.5" fill="#fff">67 %</text><rect x="460" y="208" width="58" height="26" rx="13" fill="#10715a"/><text x="489" y="226" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="13.5" fill="#fff">100 %</text><rect x="460" y="298" width="58" height="26" rx="13" fill="#10715a"/><text x="489" y="316" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="13.5" fill="#fff">100 %</text>
+  
+  <rect x="547" y="57" width="110" height="88" rx="12" fill="none" stroke="#c9ccd6" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="602" y="97" text-anchor="middle" font-family="Inter" font-weight="600" font-size="13" fill="#7a808b">−30 M€</text><text x="602" y="115" text-anchor="middle" font-family="Inter" font-weight="400" font-size="12" fill="#7a808b">se pierden</text>
+  <rect x="547" y="146" width="110" height="210" rx="12" fill="url(#gl)"/>
+  <text x="602" y="248" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="22" fill="#fff">70 M€</text><text x="602" y="268" text-anchor="middle" font-family="Inter" font-weight="400" font-size="12" fill="#fff">para repartir</text>
+  <line x1="226" y1="146" x2="660" y2="146" stroke="#1b242f" stroke-width="1.5" stroke-dasharray="6 4"/>
+  
+</svg>
+  </div>
+  <div class="dark abs" style="left:804px;top:170px;width:420px;height:468px;padding:26px 28px">
+    <div class="h3" style="font-size:22px">El orden de cobro</div>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:13px">
+      <div style="display:flex;gap:14px"><div class="n" style="color:var(--cyan);font-size:22px;width:18px">1</div><div class="p" style="font-size:15px;line-height:1.45"><b>Deuda con garantía:</b> cobra primero con el bien que la respalda.</div></div>
+      <div style="display:flex;gap:14px"><div class="n" style="color:var(--cyan);font-size:22px;width:18px">2</div><div class="p" style="font-size:15px;line-height:1.45"><b>Bonos ordinarios</b> y demás acreedores comunes.</div></div>
+      <div style="display:flex;gap:14px"><div class="n" style="color:var(--cyan);font-size:22px;width:18px">3</div><div class="p" style="font-size:15px;line-height:1.45"><b>Deuda subordinada:</b> solo si queda algo tras los anteriores.</div></div>
+      <div style="display:flex;gap:14px"><div class="n" style="color:#ff8a6b;font-size:22px;width:18px">4</div><div class="p" style="font-size:15px;line-height:1.45"><b>Accionistas:</b> los últimos. Son los dueños, no acreedores.</div></div>
+    </div>
+    <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px" class="p"><span style="font-size:15px;line-height:1.5;display:block">El bonista tiene un <b>derecho a cobrar</b> cantidades pactadas. El accionista solo tiene derecho a <b>lo que sobre</b>. Por eso el bono paga menos que lo que se espera de la acción: arriesga menos.</span></div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">4</span></div>
+</section>
+<section class="slide" id="rf3">
+  <img class="logo" src="logo.png">
+  <h1>Si suben los tipos, baja el precio</h1>
+  <div class="sub">La duración mide cuánto: es el termómetro de la sensibilidad de un bono a los tipos.</div>
+  <div class="card abs pad" style="left:57px;top:170px;width:600px;height:468px">
+    <div class="win"><div class="dots"><i></i><i></i><i></i></div><div><div class="wt">Los tipos suben 1 punto: ¿cuánto cae el precio?</div><div class="ws">Estimación con la duración modificada: −DM × 1 %</div></div></div>
+    <svg width="544" height="270" viewBox="0 0 544 270" style="margin-top:6px">
+      <defs>
+        <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a00"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+      </defs>
+      <line x1="0" y1="30" x2="544" y2="30" stroke="#d5d8e0" stroke-width="1.5"/>
+      <!-- bars hanging down: scale 20px per 1% -->
+      <rect x="30" y="30" width="110" height="38" rx="8" fill="url(#gd)"/>
+      <text x="85" y="92" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="20" fill="#1b242f">−1,9 %</text>
+      <rect x="215" y="30" width="110" height="92" rx="8" fill="url(#gd)"/>
+      <text x="270" y="146" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="20" fill="#1b242f">−4,6 %</text>
+      <rect x="400" y="30" width="110" height="170" rx="8" fill="url(#gd)"/>
+      <text x="455" y="224" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="20" fill="#1b242f">−8,5 %</text>
+      <text x="85" y="18" text-anchor="middle" font-family="Inter" font-size="14" fill="#464e58">Bono a 2 años</text>
+      <text x="270" y="18" text-anchor="middle" font-family="Inter" font-size="14" fill="#464e58">Bono a 5 años</text>
+      <text x="455" y="18" text-anchor="middle" font-family="Inter" font-size="14" fill="#464e58">Obligación a 10 años</text>
+    </svg>
+    <div class="p" style="margin-top:4px;font-size:15px">Cupón 3 % y TIR 3 %, cotizando a la par. Duración modificada: 1,9, 4,6 y 8,5. <b>Si los tipos bajan, el precio sube</b> (algo más de lo estimado).</div>
+  </div>
+  <div class="card abs pad" style="left:680px;top:170px;width:544px;height:228px">
+    <div class="h3" style="font-size:21px">Duración y duración modificada</div>
+    <div class="p" style="margin-top:6px;font-size:15.5px;line-height:1.5"><b>Duración:</b> vida media del bono en años, ponderando cada cobro por su valor actual. En un cupón cero, coincide con el vencimiento.</div>
+    <div class="formula" style="margin-top:12px;font-size:15px">DM = D ÷ (1 + TIR) &nbsp;·&nbsp; ΔPrecio % ≈ −DM × Δtipos</div>
+  </div>
+  <div class="dark abs pad" style="left:680px;top:414px;width:544px;height:224px">
+    <div class="h3" style="font-size:21px">Más volatilidad cuanto…</div>
+    <ul class="ck dot" style="margin-top:12px">
+      <li><b>Más largo</b> es el plazo hasta el vencimiento.</li>
+      <li><b>Más pequeño</b> es el cupón.</li>
+      <li><b>Menos frecuente</b> es el pago del cupón.</li>
+    </ul>
+    <div class="p" style="font-size:14.5px;margin-top:2px">Las tres cosas alargan la duración. Si lo mantienes hasta el vencimiento, el precio intermedio no te afecta.</div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">5</span></div>
+</section>
+<section class="slide" id="rf5">
+  <img class="logo" src="logo.png">
+  <h1>Cuánto vale un bono y qué te rinde</h1>
+  <div class="sub">Valorar un bono es traer a hoy lo que vas a cobrar. Cálculo básico, sin entrar en curvas de tipos.</div>
+  <div class="card abs pad" style="left:57px;top:170px;width:572px;height:250px">
+    <div class="h3" style="font-size:21px">Precio = cobros futuros descontados</div>
+    <div class="formula" style="margin-top:12px;font-size:15.5px">P = 20 / 1,01 + 1.020 / 1,0125<sup>2</sup> = <span style="color:var(--purple)">1.014,77 €</span></div>
+    <div class="p" style="margin-top:12px;font-size:15.5px;line-height:1.5">Bono a 2 años, nominal 1.000 € y cupón 20 €, con tipos al 1 % a un año y al 1,25 % a dos años. Si el tipo del mercado es menor que el cupón, el bono cotiza <b>sobre la par</b>.</div>
+  </div>
+  <div class="card abs pad" style="left:652px;top:170px;width:572px;height:250px">
+    <div class="h3" style="font-size:21px">Tres rentabilidades distintas</div>
+    <table style="margin-top:10px">
+      <tr><td class="l" style="border-top:none;width:150px">Del cupón</td><td style="border-top:none">Cupón ÷ nominal</td><td class="r" style="border-top:none">35 / 1.000 = <b>3,5 %</b></td></tr>
+      <tr><td class="l">Corriente</td><td>Cupón ÷ precio</td><td class="r">35 / 1.400 = <b>2,5 %</b></td></tr>
+      <tr><td class="l">A vencimiento</td><td>TIR de todos los flujos</td><td class="r"><b>La que cuenta</b></td></tr>
+    </table>
+  </div>
+  <div class="card abs pad" style="left:57px;top:440px;width:572px;height:198px">
+    <div class="h3" style="font-size:21px">Letra del Tesoro: interés simple</div>
+    <div class="formula" style="margin-top:12px;font-size:15px">(1.000 − 986) / 986 × 360 / 150 = <span style="color:var(--purple)">3,41 %</span></div>
+    <div class="p" style="margin-top:10px;font-size:15px;line-height:1.5">Compras a 986 € y faltan 150 días. Menos de un año: interés simple; más de un año: compuesto.</div>
+  </div>
+  <div class="dark abs pad" style="left:652px;top:440px;width:572px;height:198px">
+    <div class="h3" style="font-size:21px">Precio ex-cupón</div>
+    <div class="p" style="margin-top:6px;font-size:15px;line-height:1.5">La cotización no incluye el <b>cupón corrido</b>, la parte del próximo cupón que ya ha ganado el vendedor. Pagas las dos cosas.</div>
+    <div class="formula" style="margin-top:12px;font-size:14.5px">1.200 € + 20 € × 90/365 = 1.200 + 4,93 = <span style="color:var(--cyan)">1.204,93 €</span></div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">6</span></div>
+</section>
+<section class="slide" id="hf">
+  <img class="logo" src="logo.png">
+  <h1>Hedge funds: libertad a cambio de control</h1>
+  <div class="sub">Fondos de inversión libre: buscan ganar suba o baje el mercado (rentabilidad absoluta).</div>
+  <div class="card abs" style="left:57px;top:170px;width:660px;height:300px;padding:22px 28px">
+    <div class="win" style="margin-bottom:12px"><div class="dots"><i></i><i></i><i></i></div><div><div class="wt">Fondo tradicional frente a hedge fund</div><div class="ws">Rasgos generales: cada fondo tiene su folleto</div></div></div>
+    <table class="tight">
+      <tr><th style="width:150px;padding-bottom:8px"></th><th style="padding-bottom:8px">Tradicional</th><th style="padding-bottom:8px">Hedge fund</th></tr>
+      <tr><td class="l">Objetivo</td><td>Batir a su índice</td><td>Ganar en cualquier mercado</td></tr>
+      <tr><td class="l">Posiciones</td><td>Sobre todo compra</td><td>Compra, venta en corto y apalancamiento</td></tr>
+      <tr><td class="l">Liquidez</td><td>Diaria</td><td>Mensual o trimestral</td></tr>
+      <tr><td class="l">Comisiones</td><td>De gestión</td><td>De gestión y de éxito</td></tr>
+      <tr><td class="l">Acceso</td><td>Desde poco dinero</td><td>Mínimo de 100.000 € en España</td></tr>
+    </table>
+  </div>
+  <div class="dark abs" style="left:740px;top:170px;width:484px;height:300px;padding:22px 26px;display:flex;gap:22px">
+    <div style="flex:1">
+      <div class="h3" style="font-size:19px">A favor</div>
+      <ul class="ck" style="margin-top:12px">
+        <li style="font-size:14px;margin-bottom:8px">Más rentabilidad potencial.</li>
+        <li style="font-size:14px;margin-bottom:8px">Gestor alineado: cobra si gana.</li>
+        <li style="font-size:14px;margin-bottom:8px">Puede ganar en caídas.</li>
+        <li style="font-size:14px;margin-bottom:8px">Poca correlación con bolsa y bonos.</li>
+      </ul>
+    </div>
+    <div style="flex:1">
+      <div class="h3" style="font-size:19px">En contra</div>
+      <ul class="ck x" style="margin-top:12px">
+        <li style="font-size:14px;margin-bottom:8px">Menos regulación y transparencia.</li>
+        <li style="font-size:14px;margin-bottom:8px">Difícil salir: poca liquidez.</li>
+        <li style="font-size:14px;margin-bottom:8px">El apalancamiento agranda pérdidas.</li>
+        <li style="font-size:14px;margin-bottom:8px">Resultados poco persistentes.</li>
+      </ul>
+    </div>
+    <div class="formula abs" style="left:26px;right:26px;bottom:18px;font-size:14px;font-weight:600;white-space:nowrap">Un buen año no garantiza el siguiente: mira varios ciclos.</div>
+  </div>
+  <div class="card abs" style="left:57px;top:490px;width:1167px;height:148px;padding:20px 28px;display:flex;gap:26px">
+    <div style="width:190px"><div class="h3" style="font-size:20px">Estrategias</div><div class="p" style="font-size:13.5px;line-height:1.45;margin-top:6px">Tres grandes familias. El minorista accede por fondos de fondos de inversión libre.</div></div>
+    <div style="flex:1;border-left:3px solid var(--blue);padding-left:16px"><div style="font-family:Manrope;font-weight:700;font-size:16.5px;color:var(--blue)">Valor relativo</div><div class="p" style="font-size:14px;line-height:1.45;margin-top:4px">Explotan diferencias de precio entre activos parecidos: <b>market neutral</b>, arbitraje de convertibles y de renta fija.</div></div>
+    <div style="flex:1;border-left:3px solid var(--mag);padding-left:16px"><div style="font-family:Manrope;font-weight:700;font-size:16.5px;color:var(--mag)">Event driven</div><div class="p" style="font-size:14px;line-height:1.45;margin-top:4px">Apuestan por un suceso corporativo: <b>fusiones y adquisiciones</b> o empresas en apuros (distressed).</div></div>
+    <div style="flex:1;border-left:3px solid var(--orange);padding-left:16px"><div style="font-family:Manrope;font-weight:700;font-size:16.5px;color:var(--orange)">Oportunidad</div><div class="p" style="font-size:14px;line-height:1.45;margin-top:4px">Toman posiciones direccionales: <b>long/short</b>, global macro, emergentes y futuros gestionados.</div></div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">8</span></div>
+</section>
+<section class="slide" id="otros">
+  <img class="logo" src="logo.png">
+  <h1>Otros derivados: swaps, FRA, cap, floor…</h1>
+  <div class="sub">Casi todos sirven para cubrir o cambiar la exposición a los tipos de interés. Lo esencial de cada uno.</div>
+  <div class="abs" style="left:57px;top:170px;width:1167px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+    <div class="card step" style="height:224px"><span class="tag" style="background:#dfe9f3;color:var(--blue);align-self:flex-start">Intercambio</span><div class="h3" style="font-size:21px;margin-top:10px">Swap (IRS)</div><div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Dos partes se intercambian intereses sobre un nominal que no se mueve. Lo típico: <b>fijo contra variable</b>. También los hay de divisas.</div><div class="op">A paga 1,5 % fijo · B paga Euríbor 3 m · 1 M€</div></div>
+    <div class="card step" style="height:224px"><span class="tag" style="background:#dfe9f3;color:var(--blue);align-self:flex-start">A plazo</span><div class="h3" style="font-size:21px;margin-top:10px">FRA</div><div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Fija hoy el tipo de un préstamo o depósito futuro a corto plazo. Al llegar la fecha solo se liquida <b>la diferencia</b>.</div><div class="op">FRA 6/9: el tipo a 3 meses, dentro de 6 meses</div></div>
+    <div class="card step" style="height:224px"><span class="tag" style="background:#e9e2f8;color:var(--purple);align-self:flex-start">Opción</span><div class="h3" style="font-size:21px;margin-top:10px">Warrant</div><div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Opción que cotiza en bolsa como un valor. Mucha exposición con poco dinero: puedes perder <b>toda la prima</b>.</div><div class="op">Apalancamiento = precio del activo ÷ (prima × paridad)</div></div>
+    <div class="card step" style="height:224px"><span class="tag" style="background:#e9e2f8;color:var(--purple);align-self:flex-start">Opción sobre tipos</span><div class="h3" style="font-size:21px;margin-top:10px">Cap (techo)</div><div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Te paga la diferencia si el tipo supera un máximo. Protege a <b>quien paga</b> intereses variables. Cuesta una prima.</div><div class="op">Hipoteca variable con techo del 4 %</div></div>
+    <div class="card step" style="height:224px"><span class="tag" style="background:#e9e2f8;color:var(--purple);align-self:flex-start">Opción sobre tipos</span><div class="h3" style="font-size:21px;margin-top:10px">Floor (suelo)</div><div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Te paga si el tipo cae por debajo de un mínimo. Protege a <b>quien cobra</b> intereses. Venderlo da ingresos, pero pierdes si bajan.</div><div class="op">Depósito variable con suelo del 1 %</div></div>
+    <div class="dark step" style="height:224px"><span class="tag" style="background:rgba(28,176,229,.18);color:var(--cyan);align-self:flex-start">Combinación</span><div class="h3" style="font-size:21px;margin-top:10px">Collar</div><div class="p" style="font-size:14.5px;line-height:1.45;margin-top:6px">Compras un cap y vendes un floor: el tipo queda en <b>una banda</b>. La prima del floor paga la del cap («coste cero»).</div><div class="op">Pagarás entre el 2 % y el 4 %</div></div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">12</span></div>
+</section>
+<section class="slide" id="itm">
+  <img class="logo" src="logo.png">
+  <h1>Dentro, en o fuera del dinero</h1>
+  <div class="sub">Compara el precio de ejercicio con el precio del subyacente: ¿te daría dinero ejercerla hoy?</div>
+  <div class="card abs" style="left:57px;top:170px;width:780px;height:468px;padding:22px 28px">
+    <div class="win" style="margin-bottom:8px"><div class="dots"><i></i><i></i><i></i></div><div><div class="wt">Opciones con precio de ejercicio de 100 €</div><div class="ws">Lo que valdría ejercerla hoy (valor intrínseco) según el precio del subyacente</div></div></div>
+    <div style="display:flex;gap:24px">
+      <svg width="344" height="350" viewBox="0 0 344 350"><text x="40" y="18" font-family="Manrope" font-weight="700" font-size="16" fill="#1b242f">CALL 100</text><text x="40" y="36" font-family="Inter" font-size="12" fill="#7a808b">Derecho a comprar a 100</text><rect x="198.0" y="52" width="136.0" height="248" fill="#d7efe6"/><text x="266.0" y="72" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="13" fill="#10715a">ITM</text><rect x="176.0" y="52" width="22.1" height="248" fill="#e4e6ee"/><text x="187.0" y="72" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="10" fill="#7a808b">ATM</text><rect x="40.0" y="52" width="136.0" height="248" fill="#fbe3e3"/><text x="108.0" y="72" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="13" fill="#d93b3b">OTM</text><line x1="40" y1="300" x2="334" y2="300" stroke="#1b242f" stroke-width="1.2"/><text x="40.0" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">60</text><text x="113.5" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">80</text><text x="187.0" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">100</text><text x="260.5" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">120</text><text x="334.0" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">140</text><text x="32" y="304.0" text-anchor="end" font-family="Inter" font-size="12" fill="#7a808b">0</text><text x="32" y="180.0" text-anchor="end" font-family="Inter" font-size="12" fill="#7a808b">20</text><text x="32" y="56.0" text-anchor="end" font-family="Inter" font-size="12" fill="#7a808b">40</text><text x="187.0" y="338" text-anchor="middle" font-family="Inter" font-size="12.5" fill="#464e58">Precio del subyacente (€)</text><polyline points="40.0,300.0 187.0,300.0 334.0,52.0" fill="none" stroke="#4b12c8" stroke-width="3.5" stroke-linejoin="round"/><line x1="187.0" y1="52" x2="187.0" y2="300" stroke="#1b242f" stroke-dasharray="4 4" stroke-width="1"/><line x1="260.5" y1="176.0" x2="260.5" y2="300" stroke="#10715a" stroke-dasharray="3 3" stroke-width="1.5"/><circle cx="260.5" cy="176.0" r="6" fill="#10715a" stroke="#fff" stroke-width="2"/><text x="248.5" y="172.0" text-anchor="end" font-family="Inter" font-weight="600" font-size="12.5" fill="#10715a">Subyacente 120: vale 20</text></svg>
+      <svg width="344" height="350" viewBox="0 0 344 350"><text x="40" y="18" font-family="Manrope" font-weight="700" font-size="16" fill="#1b242f">PUT 100</text><text x="40" y="36" font-family="Inter" font-size="12" fill="#7a808b">Derecho a vender a 100</text><rect x="40.0" y="52" width="136.0" height="248" fill="#d7efe6"/><text x="108.0" y="72" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="13" fill="#10715a">ITM</text><rect x="176.0" y="52" width="22.1" height="248" fill="#e4e6ee"/><text x="187.0" y="72" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="10" fill="#7a808b">ATM</text><rect x="198.0" y="52" width="136.0" height="248" fill="#fbe3e3"/><text x="266.0" y="72" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="13" fill="#d93b3b">OTM</text><line x1="40" y1="300" x2="334" y2="300" stroke="#1b242f" stroke-width="1.2"/><text x="40.0" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">60</text><text x="113.5" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">80</text><text x="187.0" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">100</text><text x="260.5" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">120</text><text x="334.0" y="318" text-anchor="middle" font-family="Inter" font-size="12" fill="#7a808b">140</text><text x="32" y="304.0" text-anchor="end" font-family="Inter" font-size="12" fill="#7a808b">0</text><text x="32" y="180.0" text-anchor="end" font-family="Inter" font-size="12" fill="#7a808b">20</text><text x="32" y="56.0" text-anchor="end" font-family="Inter" font-size="12" fill="#7a808b">40</text><text x="187.0" y="338" text-anchor="middle" font-family="Inter" font-size="12.5" fill="#464e58">Precio del subyacente (€)</text><polyline points="40.0,52.0 187.0,300.0 334.0,300.0" fill="none" stroke="#4b12c8" stroke-width="3.5" stroke-linejoin="round"/><line x1="187.0" y1="52" x2="187.0" y2="300" stroke="#1b242f" stroke-dasharray="4 4" stroke-width="1"/><line x1="113.5" y1="176.0" x2="113.5" y2="300" stroke="#10715a" stroke-dasharray="3 3" stroke-width="1.5"/><circle cx="113.5" cy="176.0" r="6" fill="#10715a" stroke="#fff" stroke-width="2"/><text x="125.5" y="172.0" text-anchor="start" font-family="Inter" font-weight="600" font-size="12.5" fill="#10715a">Subyacente 80: vale 20</text></svg>
+    </div>
+    <div style="display:flex;gap:18px;margin-top:6px;font-size:13px;color:var(--txt)">
+      <span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#d7efe6;vertical-align:-1px;margin-right:6px"></i>In the money (ITM)</span>
+      <span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#e4e6ee;vertical-align:-1px;margin-right:6px"></i>At the money (ATM)</span>
+      <span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#fbe3e3;vertical-align:-1px;margin-right:6px"></i>Out of the money (OTM)</span>
+    </div>
+  </div>
+  <div class="dark abs" style="left:860px;top:170px;width:364px;height:468px;padding:24px 26px">
+    <div class="h3" style="font-size:21px">Cómo leerlo</div>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+      <div class="p" style="font-size:14.5px;line-height:1.45"><b style="color:#5fd3a8">In the money:</b> ejercerla hoy da dinero. CALL si el subyacente está <b>por encima</b> del ejercicio; PUT si está <b>por debajo</b>.</div>
+      <div class="p" style="font-size:14.5px;line-height:1.45"><b style="color:#c9ccd9">At the money:</b> subyacente y ejercicio prácticamente iguales.</div>
+      <div class="p" style="font-size:14.5px;line-height:1.45"><b style="color:#ff8a6b">Out of the money:</b> ejercerla hoy no compensa. Solo vale por lo que puede pasar hasta el vencimiento.</div>
+    </div>
+    <div class="formula" style="margin-top:16px;font-size:14.5px">Prima = valor intrínseco + valor temporal</div>
+    <div class="p" style="font-size:13.5px;line-height:1.45;margin-top:12px">Con la acción a 120 €, la CALL 100 vale al menos 20 €. La PUT 100 solo tiene valor temporal, que se agota al acercarse el vencimiento.</div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">13</span></div>
+</section>
+<section class="slide" id="est1">
+  <img class="logo" src="logo.png">
+  <h1>Productos estructurados: qué son</h1>
+  <div class="sub">Dos o más productos vendidos como uno: normalmente renta fija más un derivado sobre un subyacente.</div>
+  <div class="card abs" style="left:57px;top:170px;width:640px;height:468px;padding:24px 30px">
+    <div class="h3" style="font-size:21px">Características principales</div>
+    <ul class="ck dot" style="margin-top:14px">
+      <li style="font-size:15px;margin-bottom:11px"><b>Subyacente:</b> acciones, índices, tipos de interés, divisas o materias primas. De él depende lo que cobras.</li>
+      <li style="font-size:15px;margin-bottom:11px"><b>Plazo cerrado:</b> se diseñan para mantenerlos hasta el vencimiento, normalmente de 1 a 5 años.</li>
+      <li style="font-size:15px;margin-bottom:11px"><b>Forma jurídica:</b> fondo o plan garantizado, depósito estructurado o contrato financiero atípico.</li>
+      <li style="font-size:15px;margin-bottom:11px"><b>Liquidez limitada:</b> salir antes cuesta comisiones o se hace a precio de mercado, sin garantía.</li>
+      <li style="font-size:15px;margin-bottom:11px"><b>Visión de mercado:</b> los hay alcistas y bajistas.</li>
+      <li style="font-size:15px;margin-bottom:11px"><b>Dos familias:</b> con capital garantizado a vencimiento o con riesgo de perder parte del capital.</li>
+    </ul>
+    <div class="formula" style="position:absolute;left:30px;right:30px;bottom:24px;font-size:14.5px;line-height:1.45"><span style="color:var(--purple)">Antes de firmar:</span> ¿quién es el emisor?, ¿qué opción lleva dentro?, ¿puedo salir antes y a qué precio?</div>
+  </div>
+  <div class="card abs" style="left:720px;top:170px;width:504px;height:216px;padding:22px 26px">
+    <div class="h3" style="font-size:20px">Ventajas</div>
+    <ul class="ck" style="margin-top:12px">
+      <li style="font-size:14.5px;margin-bottom:7px">Acceso a mercados y estrategias difíciles de montar por tu cuenta.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Gestión profesional y economías de escala.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Protección del capital si es garantizado. El FGD solo cubre los depósitos estructurados.</li>
+    </ul>
+  </div>
+  <div class="dark abs" style="left:720px;top:406px;width:504px;height:232px;padding:22px 26px">
+    <div class="h3" style="font-size:20px">Inconvenientes</div>
+    <ul class="ck x" style="margin-top:12px">
+      <li style="font-size:14.5px;margin-bottom:7px">Mercado secundario poco líquido.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Riesgo del emisor: la garantía vale lo que valga quien la da.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Poca transparencia sobre costes y precio de cada pieza.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Rentabilidad limitada: la participación en la subida suele ser parcial.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Complejos según MiFID II: difíciles de comparar.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">14</span></div>
+</section>
+<section class="slide" id="est2">
+  <img class="logo" src="logo.png">
+  <h1>Cómo se fabrican y qué tipos hay</h1>
+  <div class="sub">Una parte garantiza el capital y otra compra la opción que da la rentabilidad.</div>
+  <div class="card abs" style="left:57px;top:170px;width:520px;height:468px;padding:22px 28px">
+    <div class="win" style="margin-bottom:14px"><div class="dots"><i></i><i></i><i></i></div><div><div class="wt">Garantizado a 4 años: 150 M€</div><div class="ws">Ejemplo del temario: tipo del 4 %, comisiones del 1,8 % anual</div></div></div>
+    <div style="display:flex;height:40px;border-radius:10px;overflow:hidden;font-family:Manrope;font-weight:700;font-size:13.5px;color:#fff">
+      <div style="width:85.5%;background:linear-gradient(90deg,#0e5aa7,#1cb0e5);display:flex;align-items:center;padding-left:12px">Bono cupón cero · 85,5 %</div>
+      <div style="width:6.5%;background:#d93b3b"></div>
+      <div style="width:8%;background:#4b12c8"></div>
+    </div>
+    <div style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:12px"><i style="flex:none;width:12px;height:12px;border-radius:3px;background:#0e5aa7;margin-top:5px"></i><div class="p" style="font-size:14.5px;line-height:1.45"><b>128,2 M€ en un bono cupón cero</b> que a vencimiento devuelve los 150 M€: es la garantía.</div></div>
+      <div style="display:flex;gap:12px"><i style="flex:none;width:12px;height:12px;border-radius:3px;background:#d93b3b;margin-top:5px"></i><div class="p" style="font-size:14.5px;line-height:1.45"><b>9,8 M€ de comisiones</b>, en valor actual (6,5 %).</div></div>
+      <div style="display:flex;gap:12px"><i style="flex:none;width:12px;height:12px;border-radius:3px;background:#4b12c8;margin-top:5px"></i><div class="p" style="font-size:14.5px;line-height:1.45"><b>12,0 M€ para la opción</b>. La completa costaría 16 M€, así que solo alcanza para una parte.</div></div>
+    </div>
+    <div class="formula" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:14.5px">12,0 ÷ 16,0 = participación</span><span style="font-size:26px;color:var(--purple)">74,9 %</span></div>
+    <div class="p" style="font-size:13.5px;line-height:1.45;margin-top:12px">Con riesgo de capital se cambia la pieza: un depósito más una <b>PUT vendida</b> (reverse convertible) da más cupón a cambio de poder recibir acciones.</div>
+  </div>
+  <div class="card abs" style="left:600px;top:170px;width:624px;height:468px;padding:22px 28px">
+    <div class="h3" style="font-size:20px;margin-bottom:10px">Tipos según la opción que llevan dentro</div>
+    <table class="tight">
+      <tr><td class="l" style="width:170px">Asiática</td><td>Paga según la media del subyacente en el periodo, no el precio final.</td></tr>
+      <tr><td class="l">Barrera</td><td>Se activa (knock-in) o se anula (knock-out) si el subyacente toca un nivel.</td></tr>
+      <tr><td class="l">Autocancelable</td><td>Vence antes y paga cupón si en una fecha de observación supera un nivel.</td></tr>
+      <tr><td class="l">Binaria</td><td>Paga una cantidad fija o nada, según se cumpla una condición.</td></tr>
+      <tr><td class="l">Cesta y best/worst of</td><td>Depende de varios activos, o del mejor o el peor de ellos.</td></tr>
+      <tr><td class="l">Range accrual</td><td>Suma cupón por cada día que el subyacente está dentro de un rango.</td></tr>
+      <tr><td class="l">Look-back</td><td>Usa el mejor precio alcanzado durante la vida del producto.</td></tr>
+      <tr><td class="l">Quanto</td><td>Subyacente en otra divisa, pero sin riesgo de tipo de cambio.</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">15</span></div>
+</section>
+<section class="slide" id="irpf1">
+  <img class="logo" src="logo.png">
+  <h1>IRPF: dos bases que no se mezclan</h1>
+  <div class="sub">Cada renta va a su base, y cada base tiene su escala.</div>
+  <div class="card abs pad" style="left:57px;top:170px;width:572px;height:392px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="h3">Base general</div><span class="tag" style="background:#e9e2f8;color:var(--purple)">Escala progresiva</span></div>
+    <div class="small" style="margin-top:4px">Estatal (9,5 % a 24,5 %) más la de tu comunidad autónoma</div>
+    <ul class="ck dot" style="margin-top:14px">
+      <li><b>Rendimientos del trabajo:</b> nómina, pensiones y lo que cobras de un plan de pensiones.</li>
+      <li><b>Actividades económicas:</b> autónomos y profesionales.</li>
+      <li><b>Capital inmobiliario:</b> alquileres.</li>
+      <li><b>Imputaciones de renta:</b> segundas viviendas no alquiladas.</li>
+      <li><b>Ganancias y pérdidas sin venta:</b> premios, ayudas, indemnizaciones.</li>
+    </ul>
+    <div class="formula" style="margin-top:6px;font-size:14.5px;line-height:1.5">Las pérdidas sin venta compensan hasta el 25 % de los rendimientos; el resto, en 4 años.</div>
+  </div>
+  <div class="card abs pad" style="left:652px;top:170px;width:572px;height:392px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="h3">Base del ahorro</div><span class="tag" style="background:#dfe9f3;color:var(--blue)">Del 19 % al 30 %</span></div>
+    <div class="small" style="margin-top:4px">Tipos por tramos, iguales en todo el territorio común</div>
+    <ul class="ck dot" style="margin-top:16px">
+      <li><b>Rendimientos del capital mobiliario:</b> dividendos, intereses de cuentas y depósitos, cupones de bonos, letras y seguros de ahorro.</li>
+      <li><b>Ganancias y pérdidas por transmisión:</b> venta de acciones o inmuebles, reembolso de fondos y venta de ETF.</li>
+    </ul>
+    <div class="formula" style="margin-top:14px;font-size:14.5px;line-height:1.5">Dentro de cada base se compensa sin límite. Entre rendimientos y ganancias, hasta el 25 % del saldo positivo; el resto, en 4 años.</div>
+  </div>
+  <div class="card abs callout" style="left:57px;top:582px;width:1167px;height:76px">
+    <div class="ic" style="background:#f5e2eb;flex:none"><svg viewBox="0 0 24 24" stroke="#b5135f"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></div>
+    <div class="p" style="font-size:17px"><b>Una pérdida en bolsa no reduce lo que pagas por tu nómina:</b> está en la base del ahorro y no se cruza con la general.</div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">16</span></div>
+</section>
+<section class="slide" id="irpf2">
+  <img class="logo" src="logo.png">
+  <h1>Cómo se liquida, paso a paso</h1>
+  <div class="sub">De lo que ingresas al resultado de la declaración: a pagar o a devolver.</div>
+  <div class="abs" style="left:57px;top:170px;width:1167px;height:192px;display:flex;gap:14px">
+    <div class="card step">
+      <div class="n" style="font-size:22px;color:var(--purple)">1</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Base imponible</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Clasificas cada renta, general o ahorro, e integras y compensas.</div>
+      <div class="op">General + ahorro</div>
+    </div>
+    <div class="card step">
+      <div class="n" style="font-size:22px;color:var(--blue)">2</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Base liquidable</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Restas reducciones: plan de pensiones (hasta 1.500 €), tributación conjunta, pensión compensatoria.</div>
+      <div class="op">BI − reducciones</div>
+    </div>
+    <div class="card step">
+      <div class="n" style="font-size:22px;color:var(--mag)">3</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Cuota íntegra</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Aplicas las escalas estatal y autonómica y restas la cuota del mínimo personal y familiar.</div>
+      <div class="op">BL × escalas − mínimo</div>
+    </div>
+    <div class="card step">
+      <div class="n" style="font-size:22px;color:var(--orange)">4</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Cuota líquida</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Restas deducciones: donativos, vivienda (régimen transitorio), empresas de nueva creación.</div>
+      <div class="op">CI − deducciones</div>
+    </div>
+    <div class="dark step">
+      <div class="n" style="font-size:22px;color:var(--cyan)">5</div>
+      <div class="h3" style="font-size:17px;margin-top:8px">Cuota diferencial</div>
+      <div class="p" style="font-size:13.5px;line-height:1.4;margin-top:4px">Restas retenciones y pagos a cuenta. Si sale positiva, pagas; si sale negativa, te devuelven.</div>
+      <div class="op">CL − retenciones</div>
+    </div>
+  </div>
+  <div class="card abs" style="left:57px;top:378px;width:780px;height:262px;padding:16px 26px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h3" style="font-size:19px">¿Quién está obligado a declarar?</div><div class="small">Declaras si superas cualquiera de estos límites</div></div>
+    <table style="margin-top:10px" class="tight">
+      <tr><th style="padding-bottom:8px;font-size:14px">Si tus rentas son…</th><th class="r" style="padding-bottom:8px;font-size:14px;white-space:nowrap;width:120px">Límite anual</th></tr>
+      <tr><td><b>Trabajo con un solo pagador</b> (nómina, pensión)</td><td class="r"><b>22.000 €</b></td></tr>
+      <tr><td><b>Trabajo con varios pagadores</b> (del 2.º en adelante, más de 1.500 €) o pagador sin obligación de retener</td><td class="r"><b>15.876 €</b></td></tr>
+      <tr><td><b>Capital y ganancias con retención:</b> intereses, dividendos, venta de fondos</td><td class="r"><b>1.600 €</b></td></tr>
+      <tr><td><b>Rentas imputadas</b>, Letras del Tesoro, subvenciones y ganancias sin retención</td><td class="r"><b>1.000 €</b></td></tr>
+    </table>
+  </div>
+  <div class="dark abs" style="left:860px;top:378px;width:364px;height:262px;padding:18px 24px">
+    <div class="h3" style="font-size:20px">Declaras siempre si…</div>
+    <ul class="ck dot" style="margin-top:12px">
+      <li style="font-size:14.5px;margin-bottom:7px">Eres <b>autónomo</b>: la actividad económica no tiene límite exento.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Tienes <b>pérdidas patrimoniales</b> de 500 € o más.</li>
+      <li style="font-size:14.5px;margin-bottom:7px">Quieres <b>reducir por un plan de pensiones</b> o aplicar deducciones.</li>
+    </ul>
+    <div class="p" style="font-size:13.5px;line-height:1.45;margin-top:2px">Si te sale a devolver, preséntala aunque no estés obligado.</div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">17</span></div>
+</section>
+<section class="slide" id="ideas">
+  <img class="logo" src="logo.png">
+  <h1>Cinco ideas para llevarte</h1>
+  <div class="abs" style="left:57px;top:147px;width:1167px;display:flex;flex-direction:column;gap:15px">
+    <div class="card" style="height:68px;display:flex;align-items:center;gap:36px;padding:0 26px;border-radius:20px"><div class="n" style="color:var(--purple);font-size:28px;width:14px">1</div><div class="p" style="font-size:17.5px"><b>En renta fija, mira duración y emisor.</b> Si suben los tipos, cae el precio; en una quiebra, el bonista cobra antes.</div></div>
+    <div class="card" style="height:68px;display:flex;align-items:center;gap:36px;padding:0 26px;border-radius:20px"><div class="n" style="color:var(--blue);font-size:28px;width:14px">2</div><div class="p" style="font-size:17.5px"><b>Fuera del euro, la divisa es otra inversión.</b> Y un hedge fund da libertad a cambio de liquidez y transparencia.</div></div>
+    <div class="card" style="height:68px;display:flex;align-items:center;gap:36px;padding:0 26px;border-radius:20px"><div class="n" style="color:var(--mag);font-size:28px;width:14px">3</div><div class="p" style="font-size:17.5px"><b>Un derivado es un contrato sobre otro precio.</b> Cubre o especula: comprueba si la opción está dentro o fuera del dinero.</div></div>
+    <div class="card" style="height:68px;display:flex;align-items:center;gap:36px;padding:0 26px;border-radius:20px"><div class="n" style="color:var(--orange);font-size:28px;width:14px">4</div><div class="p" style="font-size:17.5px"><b>Todo estructurado se puede desmontar.</b> Bono más opción: si no sabes qué opción compras o vendes, no lo entiendes.</div></div>
+    <div class="dark" style="height:68px;display:flex;align-items:center;gap:36px;padding:0 26px;border-radius:20px"><div class="n" style="color:var(--cyan);font-size:28px;width:14px">5</div><div class="p" style="font-size:17.5px"><b>Piensa en neto y escribe tus reglas.</b> El ahorro tributa del 19 % al 30 %, y el plan se prueba en las caídas.</div></div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel alto · Contenido formativo: no es una recomendación de inversión</span><span class="pn">21</span></div>
+</section>
+</body></html>
