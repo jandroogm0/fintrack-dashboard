@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(../fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(../fonts/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:600;src:url(../fonts/node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:700;src:url(../fonts/node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:800;src:url(../fonts/node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2)}
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f5f6fa}
+body{font-family:Inter,sans-serif;color:#1b242f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--ink:#1b242f;--txt:#464e58;--mut:#7a808b;--line:#e6e8ed;--purple:#4b12c8;--blue:#0e5aa7;--mag:#b5135f;--orange:#c75a00;--green:#10715a;--cyan:#1cb0e5;--red:#d93b3b}
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;page-break-after:always;background:#f5f6fa}
+.logo{position:absolute;left:1150px;top:35px;width:75px}
+h1{position:absolute;left:56px;top:38px;font-family:Manrope;font-weight:700;font-size:49px;letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
+.sub{position:absolute;left:57px;top:113px;font-size:19.5px;color:var(--txt);letter-spacing:.005em}
+.foot{position:absolute;left:56px;right:58px;top:688px;font-size:11px;color:var(--mut);display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e8e9ee;border-radius:22px;box-shadow:0 12px 32px rgba(24,28,70,.06)}
+.dark{background:radial-gradient(120% 120% at 0% 0%,#17173d 0%,#0c0f27 45%,#04060d 100%);color:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(10,12,40,.22)}
+.abs{position:absolute}
+.pad{padding:26px 28px}
+.h3{font-family:Manrope;font-weight:700;font-size:23px;letter-spacing:-.01em;color:var(--ink)}
+.dark .h3{color:#fff}
+.p{font-size:16.5px;line-height:1.55;color:var(--txt)}
+.dark .p{color:#d7d9e3}
+.small{font-size:13px;color:var(--mut)}
+.dark .small{color:#a9adc0}
+b{font-weight:600;color:var(--ink)}
+.dark b{color:#fff}
+.win{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.dots{display:flex;gap:9px;margin-top:9px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff4b4b}.dots i:nth-child(2){background:#ff7a00}.dots i:nth-child(3){background:#0b7a55}
+.wt{font-family:Manrope;font-weight:700;font-size:19px;color:var(--ink);line-height:1.25}
+.ws{font-size:13px;color:var(--mut);font-family:Inter}
+table{border-collapse:collapse;width:100%}
+th{font-family:Manrope;font-weight:700;font-size:15.5px;color:var(--purple);text-align:left;padding:0 0 14px}
+td{font-size:16px;color:var(--txt);padding:12px 10px 12px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
+td.l{font-weight:600;color:var(--ink)}
+.tight td{font-size:14px;padding:7px 10px 7px 0;line-height:1.35}
+.roomy td{padding-top:15px;padding-bottom:15px}
+.r{text-align:right}
+.big{font-family:Manrope;font-weight:700;font-size:36px;letter-spacing:-.01em;line-height:1.1}
+.kicker{font-size:13.5px;color:var(--mut);margin-bottom:4px}
+.dark .kicker{color:#a9adc0}
+.ic{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:22px;height:22px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.callout{display:flex;align-items:center;gap:22px;padding:16px 28px}
+.chip{display:inline-flex;flex-direction:column;justify-content:center;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.3;min-width:0}
+.chip strong{font-family:Manrope;font-weight:700;font-size:15px}
+.formula{background:#f3f4f8;border-radius:12px;padding:10px 14px;font-family:Manrope;font-weight:600;font-size:16.5px;color:var(--ink)}
+.dark .formula{background:rgba(255,255,255,.08);color:#fff}
+ul.ck{list-style:none}
+ul.ck li{position:relative;padding-left:30px;font-size:16px;line-height:1.45;color:var(--txt);margin-bottom:9px}
+.dark ul.ck li{color:#e4e6ee}
+ul.ck li:before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:700}
+.dark ul.ck li:before{color:var(--cyan)}
+ul.dot li:before{content:"•";color:var(--purple);font-size:20px;line-height:1;top:1px}
+.dark ul.dot li:before{color:var(--cyan)}
+.step{flex:1;position:relative;padding:20px 18px 18px;display:flex;flex-direction:column}
+.op{margin-top:auto;padding:6px 10px !important;background:#f3f4f8;border-radius:10px;padding:8px 10px;font-family:Manrope;font-weight:700;font-size:13.5px;color:var(--ink)}
+.dark .op{background:rgba(255,255,255,.08);color:#fff}
+.n{font-family:Manrope;font-weight:800;font-size:26px;line-height:1}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+sup{font-size:.6em}
+</style>
+</head>
+<body>
+<section class="slide" id="invertir">
+  <img class="logo" src="logo.png">
+  <h1>Invertir: poner tu dinero a trabajar</h1>
+  <div class="sub">Renuncias a gastar hoy para tener más mañana, aceptando no saber exactamente cuánto.</div>
+  <div class="card abs" style="left:57px;top:170px;width:724px;height:262px;padding:22px 28px">
+    <div class="win" style="margin-bottom:14px"><div class="dots"><i></i><i></i><i></i></div><div><div class="wt">Dos formas de invertir</div><div class="ws">Alguien necesita tu dinero y te paga por usarlo</div></div></div>
+    <div style="display:flex;gap:20px">
+      <div style="flex:1;background:#eef3f9;border-radius:16px;padding:16px 18px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:Manrope;font-weight:700;font-size:19px;color:var(--blue)">Prestas</div><span class="tag" style="background:#fff;color:var(--blue)">Renta fija</span></div>
+        <div class="p" style="font-size:14.5px;line-height:1.45;margin-top:8px">Dejas tu dinero a un banco, al Estado o a una empresa y te devuelven lo prestado <b>más unos intereses</b> pactados.</div>
+        <div class="small" style="margin-top:8px;color:var(--txt)">Depósitos, Letras del Tesoro, bonos</div>
+      </div>
+      <div style="flex:1;background:#f3eefc;border-radius:16px;padding:16px 18px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:Manrope;font-weight:700;font-size:19px;color:var(--purple)">Eres socio</div><span class="tag" style="background:#fff;color:var(--purple)">Renta variable</span></div>
+        <div class="p" style="font-size:14.5px;line-height:1.45;margin-top:8px">Compras una parte de una empresa: ganas si le va bien (<b>dividendos y subida del precio</b>) y pierdes si le va mal.</div>
+        <div class="small" style="margin-top:8px;color:var(--txt)">Acciones, fondos de acciones</div>
+      </div>
+    </div>
+  </div>
+  <div class="card abs" style="left:57px;top:452px;width:724px;height:186px;padding:20px 28px">
+    <table class="tight">
+      <tr><th style="width:150px;padding-bottom:6px"></th><th style="padding-bottom:6px">Ahorrar</th><th style="padding-bottom:6px">Invertir</th></tr>
+      <tr><td class="l">Para qué</td><td>Imprevistos y gastos cercanos</td><td>Objetivos a varios años vista</td></tr>
+      <tr><td class="l">Riesgo</td><td>No baja, pero la inflación lo erosiona</td><td>Sube y baja por el camino</td></tr>
+      <tr><td class="l">Dónde</td><td>Cuenta o depósito</td><td>Bonos, acciones, fondos…</td></tr>
+    </table>
+  </div>
+  <div class="dark abs" style="left:804px;top:170px;width:420px;height:468px;padding:26px 28px">
+    <div class="h3" style="font-size:22px">Tres formas de ganar</div>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:14px"><div class="n" style="color:var(--cyan);font-size:22px;width:18px">1</div><div class="p" style="font-size:15px;line-height:1.45"><b>Intereses:</b> lo que te pagan por prestar.</div></div>
+      <div style="display:flex;gap:14px"><div class="n" style="color:var(--cyan);font-size:22px;width:18px">2</div><div class="p" style="font-size:15px;line-height:1.45"><b>Dividendos:</b> la parte del beneficio que reparte la empresa.</div></div>
+      <div style="display:flex;gap:14px"><div class="n" style="color:var(--cyan);font-size:22px;width:18px">3</div><div class="p" style="font-size:15px;line-height:1.45"><b>Revalorización:</b> vender más caro de lo que compraste.</div></div>
+    </div>
+    <div style="margin-top:20px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px">
+      <div style="font-family:Manrope;font-weight:700;font-size:17px;color:#fff">Antes de invertir, responde</div>
+      <ul class="ck" style="margin-top:10px">
+        <li style="font-size:14.5px;margin-bottom:7px">¿Para qué es este dinero?</li>
+        <li style="font-size:14.5px;margin-bottom:7px">¿Cuándo lo voy a necesitar?</li>
+        <li style="font-size:14.5px;margin-bottom:7px">¿Cuánto podría ver caer sin vender?</li>
+      </ul>
+    </div>
+    <div class="formula abs" style="left:28px;right:28px;bottom:24px;font-size:14.5px;line-height:1.45">Invierte solo el dinero que no necesitarás pronto: después del colchón y sin deudas caras.</div>
+  </div>
+  <div class="foot"><span>Masterclass de educación financiera · Nivel básico · Contenido formativo: no es una recomendación de inversión</span><span class="pn">10</span></div>
+</section>
+</body></html>
